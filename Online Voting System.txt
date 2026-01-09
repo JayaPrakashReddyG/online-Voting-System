@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Online Voting System</title>
+
+    <style>
+        body {
+            font-family: Arial;
+            background-color:lightblue;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+        }
+
+        .box {
+            background: rgb(233, 144, 144);
+            padding: 25px;
+            width: 350px;
+            border-radius: 10px;
+            text-align: center;
+        }
+
+        button {
+            padding: 10px;
+            width: 100%;
+            background-color: green;
+            color: white;
+            border: none;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background-color: darkgreen;
+        }
+
+        #voteBox, #successBox {
+            display: none;
+        }
+    </style>
+</head>
+
+<body>
+
+<!-- LOGIN page -->
+<div class="box" id="loginBox">
+    <h2>Voter Login</h2>
+    <input type="text" id="voterId" placeholder="Voter ID">
+    <br><br>
+    <button onclick="login()">Login</button>
+    <p id="msg" style="color:red;"></p>
+</div>
+
+<!-- second box VOTING -->
+<div class="box" id="voteBox">
+    <h2>Vote Your Candidate</h2>
+
+    <form onsubmit="submitVote(event)">
+        <input type="radio" name="candidate" value="A" required> Candidate A<br><br>
+        <input type="radio" name="candidate" value="B"> Candidate B<br><br>
+        <input type="radio" name="candidate" value="C"> Candidate C<br><br>
+
+        <button type="submit">Submit Vote</button>
+    </form>
+</div>
+
+<!-- last box-->
+<div class="box" id="successBox">
+    <h2 style="color:green;">✅Voted Successfully!</h2>
+    <p>Thank you for participating in the election.</p>
+</div>
+
+<script>
+function login() {
+    let id = document.getElementById("voterId").value;
+
+    if (id === "101") {
+        document.getElementById("loginBox").style.display = "none";
+        document.getElementById("voteBox").style.display = "block";
+    } else {
+        document.getElementById("msg").innerHTML = "Invalid Voter ID";
+    }
+}
+
+function submitVote(event) {
+    event.preventDefault(); 
+
+    document.getElementById("voteBox").style.display = "none";
+    document.getElementById("successBox").style.display = "block";
+}
+</script>
+
+</body>
+</html>
